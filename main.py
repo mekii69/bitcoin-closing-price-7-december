@@ -19,8 +19,8 @@ ENTRY_TEXT = (
 
 
 def main() -> None:
-    if not 1 <= len(ENTRY_TEXT) <= 240:
-        raise ValueError("entry text must be 1-240 characters")
+    if not 1 <= len(ENTRY_TEXT) <= 240 or not ENTRY_TEXT.strip():
+        raise ValueError("entry text must be 1-240 non-whitespace characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY_TEXT)
